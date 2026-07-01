@@ -1,0 +1,9 @@
+notes.txt
+.zed
+__pycache__/
+  *.pyc
+CLAUDE.md
+.venv/
+app.db
+logs/
+.env

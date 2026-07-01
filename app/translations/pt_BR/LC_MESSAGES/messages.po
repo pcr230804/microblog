@@ -1,0 +1,155 @@
+# Portuguese (Brazil) translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-06-23 20:23-0300\n"
+"PO-Revision-Date: 2026-06-18 17:43-0300\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: pt_BR\n"
+"Language-Team: pt_BR <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: app/__init__.py:29
+msgid "Please log in to access this page."
+msgstr "Por favor, faça login para acessar esta página."
+
+#: app/email.py:13
+msgid "[Microblog] Reset Your Password"
+msgstr "[Microblog] Redefinir sua senha"
+
+#: app/forms.py:13 app/forms.py:20 app/forms.py:61
+msgid "Username"
+msgstr "Nome de usuário"
+
+#: app/forms.py:14 app/forms.py:22 app/forms.py:49
+msgid "Password"
+msgstr "Senha"
+
+#: app/forms.py:15
+msgid "Remember Me"
+msgstr "Lembrar de mim"
+
+#: app/forms.py:16 app/routes.py:103
+msgid "Sign In"
+msgstr "Entrar"
+
+#: app/forms.py:21 app/forms.py:44
+msgid "Email"
+msgstr "E-mail"
+
+#: app/forms.py:24 app/forms.py:51
+msgid "Repeat Password"
+msgstr "Repetir senha"
+
+#: app/forms.py:30 app/routes.py:124
+msgid "Register"
+msgstr "Cadastrar"
+
+#: app/forms.py:35 app/forms.py:78
+msgid "Please use a different username."
+msgstr "Por favor, use um nome de usuário diferente."
+
+#: app/forms.py:40
+msgid "Please use a different email address."
+msgstr "Por favor, use um endereço de e-mail diferente."
+
+#: app/forms.py:45 app/forms.py:57
+msgid "Request Password Reset"
+msgstr "Solicitar redefinição de senha"
+
+#: app/forms.py:63
+msgid "About me"
+msgstr "Sobre mim"
+
+#: app/forms.py:66 app/forms.py:93
+msgid "Submit"
+msgstr "Enviar"
+
+#: app/forms.py:87
+msgid "Say something"
+msgstr "Diga algo"
+
+#: app/routes.py:46
+msgid "Your post is now live!"
+msgstr "Sua publicação está no ar!"
+
+#: app/routes.py:59
+msgid "Home"
+msgstr "Início"
+
+#: app/routes.py:79
+msgid "Explore"
+msgstr "Explorar"
+
+#: app/routes.py:96
+msgid "Invalid username or password"
+msgstr "Nome de usuário ou senha inválidos"
+
+#: app/routes.py:122
+msgid "Congratulations, you are now a registered user!"
+msgstr "Parabéns, você agora é um usuário cadastrado!"
+
+#: app/routes.py:136
+msgid "Check your email for the instructions to reset your password"
+msgstr "Verifique seu e-mail para as instruções de redefinição de senha"
+
+#: app/routes.py:139
+msgid "Reset Password"
+msgstr "Redefinir senha"
+
+#: app/routes.py:154
+msgid "Your password has been reset."
+msgstr "Sua senha foi redefinida."
+
+#: app/routes.py:197
+msgid "Your changes have been saved."
+msgstr "Suas alterações foram salvas."
+
+#: app/routes.py:202
+msgid "Edit Profile"
+msgstr "Editar perfil"
+
+#: app/routes.py:212 app/routes.py:232
+#, python-format
+msgid "User %(username)s not found."
+msgstr "Usuário %(username)s não encontrado."
+
+#: app/routes.py:215
+msgid "You cannot follow yourself!"
+msgstr "Você não pode seguir a si mesmo!"
+
+#: app/routes.py:219
+#, python-format
+msgid "You are following %(username)s!"
+msgstr "Você está seguindo %(username)s!"
+
+#: app/routes.py:235
+msgid "You cannot unfollow yourself!"
+msgstr "Você não pode deixar de seguir a si mesmo!"
+
+#: app/routes.py:239
+#, python-format
+msgid "You are not following %(username)s."
+msgstr "Você não está mais seguindo %(username)s."
+
+#: app/translate.py:12
+msgid "Error: the translation service is not configured."
+msgstr ""
+
+#: app/translate.py:26
+msgid "Error: the translation service failed."
+msgstr ""
+
+#: app/templates/_post.html:24
+msgid "Translate"
+msgstr ""
+
