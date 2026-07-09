@@ -1,22 +1,19 @@
-<table class="table table-hover">
-	<tr>
-		<td width="70px">
-			<a href="{{ url_for('main.user', username=post.author.username) }}">
-				<img src="{{ post.author.avatar(70) }}" />
-			</a>
-		</td>
-		<td>
-			<a href="{{ url_for('main.user', username=post.author.username) }}">
+<article class="post-card">
+	<a class="post-avatar" href="{{ url_for('main.user', username=post.author.username) }}">
+		<img src="{{ post.author.avatar(70) }}" alt="" />
+	</a>
+	<div class="post-content">
+		<div class="post-meta">
+			<a class="post-author" href="{{ url_for('main.user', username=post.author.username) }}">
                     {{ post.author.username }}
                 </a>
                 said {{ moment(post.timestamp).fromNow() }}:
-                <br>
+		</div>
                 {# AQUI: span do corpo do post #}
-                <span id="post{{ post.id }}">{{ post.body }}</span>
+                <span id="post{{ post.id }}" class="post-body">{{ post.body }}</span>
                 {% if post.language and post.language != g.locale %}
-                <br><br>
                 {# AQUI: span do link de tradução #}
-                <span id="translation{{ post.id }}">
+                <span id="translation{{ post.id }}" class="post-translate">
                     <a href="javascript:translate(
                                 'post{{ post.id }}',
                                 'translation{{ post.id }}',
@@ -24,6 +21,5 @@
                                 '{{ g.locale }}');">{{ _('Translate') }}</a>
                 </span>
                 {% endif %}
-		</td>
-	</tr>
-</table>
+	</div>
+</article>

@@ -8,15 +8,30 @@
 		{% else %}
 		<title>Welcome to Microblog</title>
 		{% endif %}
+		<script>
+			// aplica o tema salvo antes do primeiro paint (evita flash)
+			(function () {
+				const theme =
+					localStorage.getItem("theme") ||
+					(window.matchMedia("(prefers-color-scheme: dark)").matches
+						? "dark"
+						: "light");
+				document.documentElement.setAttribute("data-bs-theme", theme);
+			})();
+		</script>
 		<link
 			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
 			rel="stylesheet"
 			integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
 			crossorigin="anonymous"
 		/>
+		<link
+			href="{{ url_for('static', filename='css/styles.css') }}"
+			rel="stylesheet"
+		/>
 	</head>
 	<body>
-		<nav class="navbar navbar-expand-lg bg-body-tertiary">
+		<nav class="navbar navbar-expand-lg site-nav sticky-top">
 			<div class="container">
 				<a class="navbar-brand" href="{{ url_for('main.index') }}"
 					>Microblog</a
@@ -96,16 +111,50 @@
 						</li>
 						{% endif %}
 					</ul>
+					<button
+						class="theme-toggle"
+						id="theme-toggle"
+						type="button"
+						aria-label="Toggle dark mode"
+					>
+						<svg
+							class="icon-moon"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path
+								d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+							/>
+						</svg>
+						<svg
+							class="icon-sun"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<circle cx="12" cy="12" r="4" />
+							<path
+								d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+							/>
+						</svg>
+					</button>
 				</div>
 			</div>
 		</nav>
-		<div class="container mt-3">
+		<main class="container mt-3">
 			{% with messages = get_flashed_messages() %} {% if messages %} {%
 			for message in messages %}
 			<div class="alert alert-info" role="alert">{{ message }}</div>
 			{% endfor %} {% endif %} {% endwith %} {% block content %}{%
 			endblock %}
-		</div>
+		</main>
 		<script
 			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
 			integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
@@ -189,6 +238,7 @@
 				}
 			}
 		</script>
+		<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
 		{{ moment.include_moment() }} {{ moment.lang(g.locale) }}
 	</body>
 </html>

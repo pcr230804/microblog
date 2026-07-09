@@ -20,4 +20,5 @@ class Config:
     POSTS_PER_PAGE = 25
     LANGUAGES = ["en", "pt"]
     MS_TRANSLATOR_KEY = os.environ.get("MS_TRANSLATOR_KEY")
+    MS_TRANSLATOR_REGION = os.environ.get("MS_TRANSLATOR_REGION") or "westus"
     ELASTICSEARCH_URL = os.environ.get("ELASTICSEARCH_URL")

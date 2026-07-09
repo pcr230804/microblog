@@ -3,21 +3,25 @@
 {% block content %}
     <h1>Hi, {{ current_user.username }}!</h1>
 	{% if form %}
+    <div class="form-card">
     <form action="" method="post">
         {{ form.hidden_tag() }}
-        <p>
-            {{ form.post.label }}<br>
-            {{ form.post(cols=32, rows=4) }}<br>
+        <p class="form-field">
+            {{ form.post.label }}
+            {{ form.post(cols=32, rows=4) }}
             {% for error in form.post.errors %}
-            <span style="color: red;">[{{ error }}]</span>
+            <span class="field-error">[{{ error }}]</span>
             {% endfor %}
         </p>
         <p>{{ form.submit() }}</p>
     </form>
+    </div>
 	{% endif %}
+    <div class="post-feed">
     {% for post in posts %}
         {% include '_post.html' %}
     {% endfor %}
+    </div>
     <nav aria-label="Post navigation">
         <ul class="pagination">
             <li class="page-item{% if not prev_url %} disabled{% endif %}">
